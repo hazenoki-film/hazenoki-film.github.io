@@ -116,9 +116,13 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 dl{margin:0;display:grid;grid-template-columns:7em 1fr}
 dt,dd{margin:0;padding:12px 0;border-bottom:1px solid #c9cad2;overflow-wrap:anywhere}
 dt{font-weight:700}
+.grove{position:relative;overflow:clip}
+.grove::before{content:"";position:absolute;inset:0;background:url(img/hazenoki-ki.webp) 100% 100%/100% 100% no-repeat;opacity:.68;pointer-events:none}
+.grove .in{position:relative;z-index:1}
 footer{background:var(--ink);color:var(--mist);padding:36px max(5vw,20px);font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:6px 36px}
 @media(max-width:820px){
+.grove::before{left:-170%;opacity:.56}
 nav{justify-content:flex-start}
 .art{width:100%;height:auto;aspect-ratio:1588/2246}
 .art img{-webkit-mask-image:none;mask-image:none}
@@ -177,6 +181,7 @@ h1{margin:0;font-size:19vw;filter:url(#zara)}
 </ul></div>
 </div></section>
 
+<div class="grove">
 <section class="band" id="story"><div class="in">
 <h2>六つの事件</h2>
 <ol class="ev">
@@ -223,8 +228,9 @@ h1{margin:0;font-size:19vw;filter:url(#zara)}
 <dt>公式サイト</dt><dd>映画『ハゼノキの友人たち』（このページ）</dd>
 <dt>Instagram</dt><dd><a href="https://www.instagram.com/meiten_nite/">@meiten_nite</a></dd></dl>
 </div></section>
+<footer role="contentinfo"><div class="in"><span>監督　鈴木順也</span><span>企画　映画『名店にて』プロジェクト</span><span>協力　Landscape THEATRE.　フジサワ名店ビル</span></div></footer>
+</div>
 </main>
-<footer><div class="in"><span>監督　鈴木順也</span><span>企画　映画『名店にて』プロジェクト</span><span>協力　Landscape THEATRE.　フジサワ名店ビル</span></div></footer>
 <script>
 (()=>{const $=i=>document.getElementById(i),g=$('gal'),im=[...g.children];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
