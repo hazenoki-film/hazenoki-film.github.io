@@ -125,7 +125,7 @@ nav{justify-content:flex-start}
 .hero::after{inset:52% 0 0;background:linear-gradient(transparent,var(--night) 76%)}
 .catch{top:3.4cqw}
 .ttl{left:0;right:0;bottom:18px;text-align:center}
-h1{margin:0;font-size:19vw}
+h1{margin:0;font-size:19vw;filter:url(#zara)}
 .ttl .tag{font-size:7.2vw}
 .ttl p:not(.tag){margin:.3em auto 0;font-size:clamp(15px,2.6vw,20px);line-height:1.6}
 .world{padding-bottom:104vw}
@@ -142,6 +142,7 @@ h1{margin:0;font-size:19vw}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="zara" x="-5%" y="-5%" width="110%" height="115%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header>
 <nav aria-label="ページ内"><a href="#world">作品</a><a href="#story">六つの事件</a><a href="#view">風景</a><a href="#making">つくり方</a><a href="#screening">上映</a><a href="#contact">連絡先</a></nav>
 <div class="hero">
