@@ -128,6 +128,17 @@ div.pn{max-width:760px}
 .see .in{align-items:start}
 .z{opacity:0;transform:perspective(1000px) translateZ(-420px)}
 .z.on{opacity:1;transform:none;transition:transform 1.1s cubic-bezier(.16,.8,.24,1) var(--d,0s),opacity .7s ease-out var(--d,0s)}
+.fm{grid-column:1/-1;box-sizing:border-box;width:100%;padding:26px 30px 30px}
+.fm[hidden]{display:none}
+.fm h3{font-size:clamp(26px,3vw,34px)}.fm p{margin:.5em 0 0}
+.fm label{display:block;margin:20px 0 6px;font-weight:700}
+.fm input:not(.hp),.fm textarea{display:block;box-sizing:border-box;width:100%;padding:11px 13px;border:1px solid #7d8793;border-radius:3px;background:#fff;color:var(--ink);font:inherit}
+.fm textarea{resize:vertical}.fm .hp{position:absolute;left:-9999px}
+.fm :is(input,textarea):focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.fm button{margin-top:18px;padding:13px 40px;border:0;border-radius:3px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.fm button:hover{background:#183f9c}.fm button:disabled{opacity:.55;cursor:default}
+.fm .nt{margin-top:14px;font-size:14px}.fm .ms{font-weight:700}.fm .ms:empty{display:none}
+.show p a{color:inherit}
 footer{background:var(--ink);color:var(--mist);padding:36px max(5vw,20px);font-size:15px}
 footer .st{flex-basis:100%}footer .st span{display:inline-block}
 footer .in{display:flex;flex-wrap:wrap;gap:6px 36px}
@@ -230,14 +241,26 @@ h1{margin:0;font-size:19vw;filter:url(#zara)}
 
 <section class="band show" id="screening"><div class="in">
 <div><h2>上映予定</h2><div class="date">2027年<br>3月27日<small>（土）</small></div></div>
-<p>藤本東子監督『名店にて』と合わせて上映します。会場と時間は、決まりしだいお知らせします。</p>
+<p>藤本東子監督<a href="https://meitennite.wixsite.com/home">『名店にて』</a>と合わせて上映します。会場と時間は、決まりしだいお知らせします。</p>
 </div></section>
 
 <section class="band see" id="contact"><div class="in">
 <div class="pn"><h2>撮影を見かけた方へ</h2><p>藤沢市内のいろいろな場所で撮影を予定しています。いまの藤沢の風景を、映像に残していきたいと考えています。気になることやお困りのことがあれば、近くのスタッフに声をかけるか、メールでご連絡ください。</p></div>
 <dl class="pn"><dt>メール</dt><dd><a href="mailto:meitennite@gmail.com">meitennite@gmail.com</a></dd>
 <dt>公式サイト</dt><dd>映画『ハゼノキの友人たち』（このページ）</dd>
+<dt>名店にて</dt><dd><a href="https://meitennite.wixsite.com/home">映画『名店にて』公式サイト</a></dd>
 <dt>Instagram</dt><dd><a href="https://www.instagram.com/meiten_nite/">@meiten_nite</a></dd></dl>
+<form class="pn fm" id="fm" hidden>
+<h3>お問い合わせ</h3>
+<p>撮影のこと、ワークショップへの参加のことなど、お気軽にお送りください。</p>
+<label for="fn">お名前</label><input id="fn" name="name" autocomplete="name" required maxlength="80">
+<label for="fe">メールアドレス</label><input id="fe" name="email" type="email" autocomplete="email" required maxlength="200">
+<label for="fb">お問い合わせ内容</label><textarea id="fb" name="message" rows="6" required maxlength="3000"></textarea>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="nt">お送りいただいた内容は、お返事のために使います。</p>
+<button type="submit">送信する</button>
+<p class="ms" id="ms" role="status"></p>
+</form>
 </div></section>
 <footer role="contentinfo"><div class="in"><span>監督　鈴木順也</span><span>企画　映画『名店にて』プロジェクト</span><span>協力　Landscape THEATRE.　フジサワ名店ビル</span><span class="st">Special Thanks　<span>映画つくりワークショップに</span><span>参加されたみなさま</span></span></div></footer>
 </div>
@@ -254,9 +277,19 @@ $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
 g.addEventListener('scroll',()=>{k=cur();show()},{passive:true});addEventListener('load',show);addEventListener('resize',show);show();
 const v=$('vd'),bs=[...document.querySelectorAll('#days button')];
 bs.forEach(b=>b.onclick=()=>{const n='video/'+b.dataset.v;if(b.getAttribute('aria-pressed')!=='true'){bs.forEach(o=>o.setAttribute('aria-pressed',o===b));v.poster=n+'.jpg';v.src=n+'.mp4';v.setAttribute('aria-label',b.querySelector('b').textContent+'の撮影の様子')}v.play().catch(()=>{})});
+// お問い合わせフォーム。FKEY（Web3Formsの公開用の鍵）が届け先を決める。空のあいだはフォームを出さない
+const FKEY='';
+const fm=$('fm'),ms=$('ms');
+if(FKEY){fm.hidden=false;
+fm.addEventListener('submit',async e=>{e.preventDefault();const b=fm.querySelector('button'),d=Object.fromEntries(new FormData(fm));
+if(d.botcheck)return;b.disabled=true;ms.textContent='送信しています。';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,access_key:FKEY,subject:'ホームページからのお問い合わせ（ハゼノキの友人たち）',from_name:'ハゼノキの友人たち ホームページ'})});
+if(!r.ok)throw 0;fm.reset();ms.textContent='送信しました。ありがとうございます。'}
+catch(_){ms.textContent='送信できませんでした。時間をおいて試すか、上のメールアドレスへお送りください。'}
+b.disabled=false})}
 // スクロールで見えてきた順に、奥から手前へズームアップ
 if(!calm&&'IntersectionObserver'in window){
-const els=[...document.querySelectorAll('.lead h2,.lead .in>p,.two>div,.tx>h2,.tx>p,.pt li,.grove h2.pn,.grove div.pn,dl.pn,.ev li,.sl,.how .in>div>*,.show .in>*')];
+const els=[...document.querySelectorAll('.lead h2,.lead .in>p,.two>div,.tx>h2,.tx>p,.pt li,.grove h2.pn,.grove div.pn,dl.pn,.fm:not([hidden]),.ev li,.sl,.how .in>div>*,.show .in>*')];
 const io=new IntersectionObserver(es=>{let n=0;es.sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach(e=>{const r=e.boundingClientRect;if(!e.isIntersecting&&r.top>0)return;const x=e.target;io.unobserve(x);x.style.setProperty('--d',(r.bottom<0?0:Math.min(n++,5)*.12)+'s');x.classList.add('on');setTimeout(()=>{x.classList.remove('z','on');x.style.removeProperty('--d')},2000)})},{rootMargin:'0px 0px -8% 0px'});
 els.forEach(x=>{if(x.getBoundingClientRect().top>innerHeight*.92){x.classList.add('z');io.observe(x)}});
 addEventListener('focusin',e=>{const x=e.target.closest&&e.target.closest('.z');if(x){io.unobserve(x);x.classList.add('on')}});
