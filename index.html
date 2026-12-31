@@ -278,7 +278,7 @@ g.addEventListener('scroll',()=>{k=cur();show()},{passive:true});addEventListene
 const v=$('vd'),bs=[...document.querySelectorAll('#days button')];
 bs.forEach(b=>b.onclick=()=>{const n='video/'+b.dataset.v;if(b.getAttribute('aria-pressed')!=='true'){bs.forEach(o=>o.setAttribute('aria-pressed',o===b));v.poster=n+'.jpg';v.src=n+'.mp4';v.setAttribute('aria-label',b.querySelector('b').textContent+'の撮影の様子')}v.play().catch(()=>{})});
 // お問い合わせフォーム。FKEY（Web3Formsの公開用の鍵）が届け先を決める。空のあいだはフォームを出さない
-const FKEY='';
+const FKEY='ac1c2aee-27e3-46e5-a5bc-9d4b5f8ec51f';
 const fm=$('fm'),ms=$('ms');
 if(FKEY){fm.hidden=false;
 fm.addEventListener('submit',async e=>{e.preventDefault();const b=fm.querySelector('button'),d=Object.fromEntries(new FormData(fm));
